@@ -9,7 +9,7 @@ import delivery.application.ports.output.GeoServiceClientError
 import delivery.application.ports.output.GeoServiceClientPort
 import delivery.application.ports.output.OrderRepositoryPort
 import delivery.application.ports.output.UnitOfWork
-import delivery.application.ports.output.atomic.AtomicOperationPort
+import delivery.application.atomic.AtomicOperation
 import delivery.common.types.error.BusinessError
 import delivery.domain.kernel.LocationTestData
 import io.kotest.assertions.arrow.core.shouldBeLeft
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test
 
 class CreateOrderUseCaseImplTest {
 
-    val atomicOperation: AtomicOperationPort = mockk(relaxUnitFun = true)
+    val atomicOperation: AtomicOperation = mockk(relaxUnitFun = true)
     val orderRepository: OrderRepositoryPort = mockk(relaxed = true)
     val geoServiceClient: GeoServiceClientPort = mockk(relaxed = true)
     val unitOfWork: UnitOfWork = mockk(relaxed = true)

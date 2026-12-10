@@ -16,22 +16,22 @@ Spring `@Transactional` по умолчанию откатывает транз�
 
 Для операций *записи*, которые изменяют состояние БД и возвращают типизированные ошибки через `Either`, не использовать `@Transactional`.
 
-Такие операции выполнять через `AtomicOperationPort`. Его реализация — `AtomicOperationAdapter` — использует `TransactionTemplate` из Spring для управления транзакцией и определяет её исход по результату операции:
+Такие операции выполнять через `AtomicOperation`. Его реализация — `AtomicOperationImpl` — использует `TransactionTemplate` из Spring для управления транзакцией и определяет её исход по результату операции:
 
 ```text
 Either.Right → commit
 Either.Left  → rollback
 ```
 
-При `Either.Left` адаптер помечает транзакцию для отката и возвращает исходную бизнес-ошибку без преобразования в исключение. Прикладной слой (`:application`) зависит от `AtomicOperationPort`, а не от Spring.
+При `Either.Left` адаптер помечает транзакцию для отката и возвращает исходную бизнес-ошибку без преобразования в исключение. Прикладной слой (`:application`) зависит от `AtomicOperation`, а не от Spring.
 
-Операции *чтения* не требуют использования `AtomicOperationPort`.
+Операции *чтения* не требуют использования `AtomicOperation`.
 
 ## WHY NOT `@Transactional`
 
 `@Transactional` не анализирует значение `Either`. Для него `Either.Left` — не ошибка транзакции, а обычный результат выполнения метода. Чтобы гарантировать откат при типизированной бизнес-ошибке, требуется явно связать результат операции с завершением транзакции.
 
-`AtomicOperationPort` задаёт эту связь явно и сохраняет функциональную обработку ошибок без исключений для ожидаемых бизнес-ситуаций.
+`AtomicOperation` задаёт эту связь явно и сохраняет функциональную обработку ошибок без исключений для ожидаемых бизнес-ситуаций.
 
 ## CONSEQUENCES
 
@@ -46,11 +46,11 @@ Either.Left  → rollback
 
 ### Отрицательные
 
-- Операции записи, которым нужна атомарность, должны выполняться через `AtomicOperationPort`.
+- Операции записи, которым нужна атомарность, должны выполняться через `AtomicOperation`.
 - Порт и адаптер необходимо поддерживать и тестировать.
 
 ## NOTES
 
-- Контракт: [`AtomicOperationPort.kt`](https://github.com/yurydoronin/delivery/blob/main/application/src/main/kotlin/delivery/application/ports/output/atomic/AtomicOperationPort.kt).
-- Реализация: [`AtomicOperationAdapter.kt`](https://github.com/yurydoronin/delivery/blob/main/infrastructure/src/main/kotlin/delivery/infrastructure/output/adapters/AtomicOperationAdapter.kt).
+- Контракт: [`AtomicOperation.kt`](https://github.com/yurydoronin/delivery/blob/main/application/src/main/kotlin/delivery/application/ports/output/atomic/AtomicOperationPort.kt).
+- Реализация: [`AtomicOperationImpl.kt`](https://github.com/yurydoronin/delivery/blob/main/infrastructure/src/main/kotlin/delivery/infrastructure/output/adapters/AtomicOperationAdapter.kt).
 - Правила отката Spring: [Rolling Back a Declarative Transaction](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html).

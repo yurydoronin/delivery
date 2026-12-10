@@ -2,7 +2,7 @@ package delivery.application.ports.input.commands
 
 import arrow.core.Either
 import arrow.core.raise.either
-import delivery.application.ports.output.atomic.AtomicOperationPort
+import delivery.application.atomic.AtomicOperation
 import delivery.application.ports.output.CourierRepositoryPort
 import delivery.application.ports.output.OrderRepositoryPort
 import delivery.application.ports.output.UnitOfWork
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service
 
 @Service
 class CouriersMovementUseCaseImpl(
-    private val atomicOperation: AtomicOperationPort,
+    private val atomicOperation: AtomicOperation,
     private val courierRepository: CourierRepositoryPort,
     private val orderRepository: OrderRepositoryPort,
     private val unitOfWork: UnitOfWork

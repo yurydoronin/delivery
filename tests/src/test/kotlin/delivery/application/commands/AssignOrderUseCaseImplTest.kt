@@ -8,8 +8,8 @@ import delivery.application.ports.input.commands.OrderAssignmentError
 import delivery.application.ports.output.CourierRepositoryPort
 import delivery.application.ports.output.OrderRepositoryPort
 import delivery.application.ports.output.UnitOfWork
-import delivery.application.ports.output.atomic.AtomicOperationPort
-import delivery.application.ports.output.atomic.TransactionPropagation
+import delivery.application.atomic.AtomicOperation
+import delivery.application.atomic.TransactionPropagation
 import delivery.common.types.error.BusinessError
 import delivery.domain.kernel.LocationTestData
 import delivery.domain.model.courier.Courier
@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test
 
 class AssignOrderUseCaseImplTest {
 
-    val atomicOperation: AtomicOperationPort = mockk()
+    val atomicOperation: AtomicOperation = mockk()
     val courierRepository: CourierRepositoryPort = mockk(relaxed = true)
     val orderRepository: OrderRepositoryPort = mockk(relaxed = true)
     val unitOfWork: UnitOfWork = mockk(relaxed = true)

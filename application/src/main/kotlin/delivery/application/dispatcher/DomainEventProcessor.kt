@@ -3,8 +3,8 @@ package delivery.application.dispatcher
 import arrow.core.Either
 import delivery.application.eventhandlers.DomainEventHandlerRegistry
 import delivery.application.ports.output.DomainEventOutboxPort
-import delivery.application.ports.output.atomic.AtomicOperationPort
-import delivery.application.ports.output.atomic.TransactionPropagation
+import delivery.application.atomic.AtomicOperation
+import delivery.application.atomic.TransactionPropagation
 import delivery.application.ports.output.outbox.OutboxMessage
 import delivery.common.types.base.DomainEvent
 import delivery.common.types.error.BusinessError
@@ -16,7 +16,7 @@ class DomainEventProcessor(
     private val objectMapper: ObjectMapper,
     private val handlers: DomainEventHandlerRegistry,
     private val outboxRepository: DomainEventOutboxPort,
-    private val atomicOperation: AtomicOperationPort,
+    private val atomicOperation: AtomicOperation,
 ) {
     fun process(message: OutboxMessage): Either<BusinessError, Unit> {
         val eventClass = Class.forName(message.eventType)

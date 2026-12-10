@@ -1,9 +1,11 @@
 rootProject.name = "delivery"
 
-include(":api")
-include(":common:types")
-include(":domain")
-include(":application")
-include(":infrastructure")
-include(":bootstrap")
-include(":tests")
+include(
+    ":api",
+    ":common:types",
+    ":domain",
+    ":application",
+    ":infrastructure",
+    ":bootstrap",
+    ":tests"
+)

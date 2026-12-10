@@ -1,4 +1,4 @@
-package delivery.application.ports.output.atomic
+package delivery.application.atomic
 
 import arrow.core.Either
 
@@ -18,7 +18,7 @@ import arrow.core.Either
  * [TransactionPropagation] определяет, как операция взаимодействует
  * с существующей транзакцией.
  */
-interface AtomicOperationPort {
+interface AtomicOperation {
     /**
      * Выполняет операцию в атомарной транзакции.
      *
@@ -30,4 +30,9 @@ interface AtomicOperationPort {
         propagation: TransactionPropagation = TransactionPropagation.REQUIRED,
         block: () -> Either<E, T>,
     ): Either<E, T>
+}
+
+enum class TransactionPropagation {
+    REQUIRED,
+    REQUIRES_NEW,
 }
