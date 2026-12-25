@@ -164,8 +164,6 @@ Unit of Work
 
 - SQL необходимо писать явно.
 - Необходимо самостоятельно выполнять mapping между Persistence Model и Domain Model.
-- Нет dirty checking.
-- Часть работы, которую ORM выполняет автоматически, становится ответственностью persistence-слоя.
 
 ## NOTES
 
